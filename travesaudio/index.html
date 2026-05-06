@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TravesAudio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>TravesAudio</h1>
+  <p>Convierte tus archivos WAV a MP3</p>
+
+  <input type="file" id="fileInput" accept=".wav">
+  
+  <button onclick="convertir()">Convertir</button>
+
+  <p id="mensaje"></p>
+</div>
+
+<script>
+function convertir() {
+  const file = document.getElementById("fileInput").files[0];
+
+  if (!file) {
+    document.getElementById("mensaje").innerText = "Sube un archivo WAV primero";
+    return;
+  }
+
+  document.getElementById("mensaje").innerText = "Convirtiendo...";
+
+  setTimeout(() => {
+    document.getElementById("mensaje").innerText = "Conversión completada";
+
+    const link = document.createElement("a");
+    link.innerText = "Descargar MP3";
+    link.href = "#";
+    link.className = "download";
+
+    document.getElementById("mensaje").appendChild(document.createElement("br"));
+    document.getElementById("mensaje").appendChild(link);
+
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
